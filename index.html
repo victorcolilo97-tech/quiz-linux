@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Linux em Jogo | Quiz de Linux</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Linux em Jogo, início"><span class="brand-mark">$</span> Linux em Jogo</a>
+      <span class="topbar-note">Quiz interativo de tecnologia</span>
+    </header>
+
+    <section class="screen welcome-screen" id="inicio" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> DESAFIO LINUX</p>
+        <h1 id="welcome-title">Conhecimento<br><span>em modo terminal.</span></h1>
+        <p class="intro">Teste o que você aprendeu sobre comandos e conceitos do Linux. Responda, confira a explicação técnica e acompanhe sua pontuação.</p>
+        <div class="feature-list">
+          <span><b>20</b> perguntas</span><span><b>8</b> categorias</span><span><b>100%</b> interativo</span>
+        </div>
+      </div>
+      <form class="start-card" id="start-form">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>quiz-linux</span></div>
+        <div class="start-card-content">
+          <p class="terminal-line"><span>aluno@linux:~$</span> iniciar_quiz</p>
+          <h2 id="welcome-card-title">Pronto para o desafio?</h2>
+          <p class="muted">São perguntas de múltipla escolha. Você verá o resultado e uma explicação depois de cada resposta.</p>
+          <label for="student-name">Nome do aluno <span class="optional">(opcional)</span></label>
+          <input id="student-name" name="student-name" type="text" maxlength="50" placeholder="Digite seu nome">
+          <button class="button button-primary" type="submit">Iniciar quiz <span aria-hidden="true">→</span></button>
+          <p class="small-note">Projeto educativo • Linux e linha de comando</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="screen quiz-screen hidden" id="quiz" aria-labelledby="question-title">
+      <div class="quiz-heading">
+        <div><p class="eyebrow">QUIZ DE LINUX</p><h1>Vamos nessa<span class="accent">.</span></h1></div>
+        <div class="live-score" aria-live="polite"><span>ACERTOS</span><strong id="live-correct">0</strong></div>
+      </div>
+      <div class="progress-row"><span id="question-count">PERGUNTA 01 DE 20</span><span id="progress-percent">5%</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+      <article class="question-card">
+        <div class="question-meta"><span class="category-pill" id="category-pill">NAVEGAÇÃO</span><span class="question-number" id="question-number">01 / 20</span></div>
+        <h2 id="question-title" tabindex="-1"></h2>
+        <form id="answer-form">
+          <fieldset id="answers-fieldset">
+            <legend class="sr-only">Escolha uma resposta</legend>
+            <div class="answers" id="answers"></div>
+          </fieldset>
+          <div class="feedback hidden" id="feedback" role="status" aria-live="polite"></div>
+          <div class="question-actions"><p class="keyboard-hint">Selecione uma opção para responder</p><button class="button button-primary" id="submit-answer" type="submit" disabled>Confirmar resposta <span aria-hidden="true">→</span></button><button class="button button-primary hidden" id="next-question" type="button">Próxima pergunta <span aria-hidden="true">→</span></button></div>
+        </form>
+      </article>
+      <p class="quiz-footer">Leia cada explicação: ela ajuda a fixar o conceito.</p>
+    </section>
+
+    <section class="screen result-screen hidden" id="result" aria-labelledby="result-title">
+      <div class="result-card">
+        <p class="eyebrow"><span class="pulse-dot"></span> FIM DO DESAFIO</p>
+        <h1 id="result-title" tabindex="-1">Quiz concluído<span class="accent">.</span></h1>
+        <p class="result-greeting" id="result-greeting"></p>
+        <div class="score-ring" id="score-ring"><div><strong id="score-percent">0%</strong><span>APROVEITAMENTO</span></div></div>
+        <div class="result-stats">
+          <div><span>Perguntas</span><strong id="total-questions">20</strong></div>
+          <div><span>Acertos</span><strong class="stat-correct" id="result-correct">0</strong></div>
+          <div><span>Erros</span><strong class="stat-wrong" id="result-wrong">0</strong></div>
+        </div>
+        <p class="result-message" id="result-message"></p>
+        <button class="button button-primary" id="restart-quiz" type="button">Jogar novamente <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+
+    <footer class="site-footer"><span>LINUX EM JOGO</span><span>Aprender • praticar • repetir</span></footer>
+  </main>
+</body>
+</html>
